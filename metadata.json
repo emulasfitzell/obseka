@@ -1,0 +1,6 @@
+{
+  "name": "Maison Sélom — Coordination Événementielle & Funéraire",
+  "description": "Plateforme de coordination événementielle et funéraire multi-rôles : demandes progressives, dossiers, devis, missions partenaires, suivi logistique, livre d'or et finances séparées.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
