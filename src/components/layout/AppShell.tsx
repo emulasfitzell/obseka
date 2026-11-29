@@ -115,24 +115,26 @@ export const AppShell: React.FC<AppShellProps> = ({
   const roleNav = getRoleNavItems(actor.role, locale);
   const actors = getDemoActors(locale);
 
+  const [mobileToolsOpen, setMobileToolsOpen] = React.useState(false);
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FCFBF8] text-[#162421]">
+    <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#171717] max-w-full overflow-x-hidden">
       {/* Strict 3-Zone Top Bar Contract on Public Portal; Compact Workspace Topbar for Authenticated Roles */}
       {isPublic ? (
-        <header className="sticky top-0 z-30 bg-[#FCFBF8]/95 backdrop-blur-md border-b border-[#E3DFD6]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-8">
+        <header className="sticky top-0 z-30 bg-[#FAFAF8]/95 backdrop-blur-md border-b border-[#E8E3D9]">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-6">
             {/* Zone 1: Single-line Brand wordmark */}
             <button
               type="button"
               onClick={() => onNavigatePublic('home')}
-              className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#0F5146] whitespace-nowrap shrink-0 text-left"
+              className="font-display text-2xl font-semibold tracking-tight text-[#171717] whitespace-nowrap shrink-0 text-left cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF8]"
             >
-              Maison Sélom
+              Obseka
             </button>
 
             {/* Zone 2: 5 concise single-line text links */}
             <nav
-              className="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600"
+              className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-[#4A4A4A]"
               aria-label={fr ? 'Navigation principale' : 'Primary Navigation'}
             >
               {[
@@ -141,20 +143,29 @@ export const AppShell: React.FC<AppShellProps> = ({
                 { id: 'request', label: fr ? 'Demande' : 'Request' },
                 { id: 'guestbook', label: fr ? 'Livre d’or' : 'Guest Book' },
                 { id: 'emergency', label: fr ? 'Urgence' : 'Urgent Help' },
-              ].map((link) => (
-                <button
-                  key={link.id}
-                  type="button"
-                  onClick={() => onNavigatePublic(link.id as PublicRoute)}
-                  className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#0F5146] ${
-                    publicRoute === link.id
-                      ? 'text-[#0F5146] font-semibold underline decoration-[#D97706] decoration-2 underline-offset-8'
-                      : ''
-                  }`}
-                >
-                  {link.label}
-                </button>
-              ))}
+              ].map((link) => {
+                const isActive = publicRoute === link.id;
+                const isEmergency = link.id === 'emergency';
+                return (
+                  <button
+                    key={link.id}
+                    type="button"
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => onNavigatePublic(link.id as PublicRoute)}
+                    className={`whitespace-nowrap shrink-0 py-1.5 cursor-pointer transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF8] ${
+                      isActive
+                        ? isEmergency
+                          ? 'text-[#B91C1C] font-semibold underline decoration-[#B91C1C] decoration-2 underline-offset-8'
+                          : 'text-[#171717] font-semibold underline decoration-[#A16207] decoration-2 underline-offset-8'
+                        : isEmergency
+                        ? 'text-[#B91C1C] hover:text-[#991B1B]'
+                        : 'hover:text-[#171717]'
+                    }`}
+                  >
+                    {link.label}
+                  </button>
+                );
+              })}
             </nav>
 
             {/* Zone 3: 1 Primary Action */}
@@ -162,22 +173,22 @@ export const AppShell: React.FC<AppShellProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigatePublic('auth')}
-                className="rounded-lg bg-[#0F5146] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0B3E36] transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+                className="rounded-sm bg-[#171717] px-3.5 sm:px-4 py-2 text-xs font-semibold text-white hover:bg-[#2E2E2E] transition-colors whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF8]"
               >
-                {fr ? 'Connexion' : 'Workspace Login'}
+                {fr ? 'Espace portail' : 'Portal Login'}
               </button>
             </div>
           </div>
         </header>
       ) : (
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E3DFD6]">
-          <div className="px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E8E3D9]">
+          <div className="px-5 sm:px-6 h-14 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="font-display text-xl font-semibold text-[#0F5146] whitespace-nowrap shrink-0">
-                Maison Sélom
+              <span className="font-display text-xl font-semibold text-[#171717] whitespace-nowrap shrink-0">
+                Obseka
               </span>
               <span className="text-stone-300 hidden sm:inline" aria-hidden="true">/</span>
-              <span className="text-xs font-medium text-stone-600 truncate hidden sm:inline">
+              <span className="text-xs font-medium text-[#4A4A4A] truncate hidden sm:inline">
                 {getRoleLabel(locale, actor.role)} · {actor.name}
               </span>
             </div>
@@ -187,7 +198,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               <button
                 type="button"
                 onClick={() => setActorById('actor-public')}
-                className="rounded-lg border border-[#D4DDD9] bg-[#F2F7F5] px-3 py-1.5 text-xs font-medium text-[#0F5146] hover:bg-[#E5EFEA] whitespace-nowrap min-h-[38px]"
+                className="rounded-sm border border-[#8A8377] bg-white px-3 py-1.5 text-xs font-medium text-[#171717] hover:bg-[#F5F0E1] whitespace-nowrap min-h-[38px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8B] focus-visible:ring-offset-2"
               >
                 {fr ? 'Portail public' : 'Public Portal'}
               </button>
@@ -196,11 +207,11 @@ export const AppShell: React.FC<AppShellProps> = ({
         </header>
       )}
 
-      {/* Below-the-fold Prototype Demo Context & PWA Utility Ribbon */}
-      <div className="border-b border-[#E3DFD6] bg-[#F2F6F4]/80">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 min-w-0 flex-1">
-            <label htmlFor="demo-role-select" className="font-medium text-[#0F5146] whitespace-nowrap hidden sm:inline">
+      {/* Prototype Demo Context & PWA Utility Ribbon — Simplified single-row on mobile */}
+      <div className="border-b border-[#E8E3D9] bg-[#F5F0E1]/75">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 min-w-0 w-full sm:w-auto sm:flex-1">
+            <label htmlFor="demo-role-select" className="hidden sm:inline font-medium text-[#171717] whitespace-nowrap shrink-0">
               {fr ? 'Rôle démo :' : 'Demo Role:'}
             </label>
             <select
@@ -208,7 +219,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               aria-label={fr ? 'Sélecteur de rôle démo' : 'Demo Role Switcher'}
               value={actor.id}
               onChange={(e) => setActorById(e.target.value)}
-              className="w-full max-w-full sm:w-auto rounded-lg border border-[#D0DCD7] bg-white px-2.5 py-1.5 text-xs font-medium text-[#162421] min-h-[34px] truncate"
+              className="flex-1 min-w-0 sm:flex-initial sm:w-auto rounded-sm border border-[#8A8377] bg-white px-2.5 py-1.5 text-xs font-medium text-[#171717] min-h-[38px] sm:min-h-[36px] truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8B]"
             >
               {actors.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -216,12 +227,25 @@ export const AppShell: React.FC<AppShellProps> = ({
                 </option>
               ))}
             </select>
+
+            <button
+              type="button"
+              onClick={() => setMobileToolsOpen((prev) => !prev)}
+              aria-expanded={mobileToolsOpen}
+              aria-controls="mobile-demo-tools"
+              className="sm:hidden inline-flex items-center justify-center rounded-sm border border-[#8A8377] bg-white px-3 py-1.5 text-xs font-medium text-[#171717] min-h-[38px] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8B]"
+            >
+              {mobileToolsOpen ? (fr ? 'Masquer' : 'Hide') : (fr ? 'Outils' : 'Tools')}
+            </button>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div
+            id="mobile-demo-tools"
+            className={`${mobileToolsOpen ? 'flex' : 'hidden'} sm:flex flex-wrap items-center justify-end gap-2 shrink-0 pt-1 sm:pt-0 border-t border-[#E8E3D9] sm:border-t-0`}
+          >
             {isPublic && <PWAInstallButton compact />}
             <div
-              className="inline-flex rounded-lg border border-[#D0DCD7] bg-white p-0.5 shrink-0"
+              className="inline-flex rounded-sm border border-[#8A8377] bg-white p-0.5 shrink-0"
               role="group"
               aria-label={fr ? 'Choix de langue' : 'Language selector'}
             >
@@ -231,10 +255,10 @@ export const AppShell: React.FC<AppShellProps> = ({
                   type="button"
                   onClick={() => setLocale(lang)}
                   aria-pressed={locale === lang}
-                  className={`rounded-md px-2 py-1 text-[11px] font-semibold uppercase transition-colors min-h-[30px] ${
+                  className={`rounded-sm px-2.5 py-1 text-[11px] font-semibold uppercase transition-colors min-h-[32px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8B] ${
                     locale === lang
-                      ? 'bg-[#0F5146] text-white'
-                      : 'text-stone-600 hover:text-[#0F5146]'
+                      ? 'bg-[#171717] text-white'
+                      : 'text-[#4A4A4A] hover:text-[#171717]'
                   }`}
                 >
                   {lang}
@@ -245,14 +269,14 @@ export const AppShell: React.FC<AppShellProps> = ({
               type="button"
               onClick={() => setSimulatedOffline(!simulatedOffline)}
               aria-pressed={simulatedOffline}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors min-h-[34px] whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1.5 text-xs font-medium transition-colors min-h-[36px] whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8B] ${
                 !isOnline
-                  ? 'border-amber-400 bg-amber-100 text-amber-950'
-                  : 'border-[#D0DCD7] bg-white text-stone-700 hover:bg-[#F2F7F5]'
+                  ? 'border-[#854D0E] bg-[#F5F0E1] text-[#854D0E]'
+                  : 'border-[#8A8377] bg-white text-[#171717] hover:bg-[#F5F0E1]'
               }`}
             >
               <WifiOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span className="sm:hidden">{simulatedOffline ? (fr ? 'Hors ligne' : 'Offline ON') : (fr ? 'Hors ligne' : 'Offline Sim')}</span>
+              <span className="sm:hidden">{simulatedOffline ? (fr ? 'Hors ligne : ON' : 'Offline: ON') : (fr ? 'Mode hors ligne' : 'Offline Mode')}</span>
               <span className="hidden sm:inline">
                 {simulatedOffline
                   ? fr ? 'Hors ligne : ACTIF' : 'Offline Sim: ON'
@@ -266,35 +290,35 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Main Content Shell: Public Container OR Authenticated Desktop Sidebar + Content */}
       {isPublic ? (
         <>
-          <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-16 md:pb-12">
+          <main className="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-24 md:pb-16">
             {children}
           </main>
 
-          {/* Quiet Warm Editorial Footer */}
-          <footer className="hidden md:block border-t border-[#E3DFD6] bg-[#F5F3EE]">
-            <div className="max-w-7xl mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-6 text-xs text-stone-600">
+          {/* Warm Editorial Footer */}
+          <footer className="hidden md:block border-t border-[#E8E3D9] bg-[#F5F0E1]">
+            <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10 flex flex-wrap items-center justify-between gap-6 text-xs text-[#4A4A4A]">
               <div className="space-y-1">
-                <p className="font-display text-lg font-semibold text-[#0F5146]">Maison Sélom</p>
+                <p className="font-display text-xl font-semibold text-[#171717]">Obseka</p>
                 <p>
                   {fr
-                    ? 'Lomé, Togo · Centre de coordination funéraire, familiale & événementielle'
-                    : 'Lomé, Togo · Funeral, Family & Institutional Event Coordination House'}
+                    ? 'Lomé, Togo · Agence centrale de coordination funéraire, familiale & institutionnelle'
+                    : 'Lomé, Togo · Centralized Funeral, Family & Institutional Event Coordination Agency'}
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-5 font-medium">
-                <button type="button" onClick={() => onNavigatePublic('catalogue')} className="hover:text-[#0F5146] transition-colors">
+              <div className="flex flex-wrap items-center gap-6 font-medium text-[#171717]">
+                <button type="button" onClick={() => onNavigatePublic('catalogue')} className="hover:text-[#854D0E] transition-colors cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8B]">
                   Services
                 </button>
-                <button type="button" onClick={() => onNavigatePublic('request')} className="hover:text-[#0F5146] transition-colors">
+                <button type="button" onClick={() => onNavigatePublic('request')} className="hover:text-[#854D0E] transition-colors cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8B]">
                   {fr ? 'Déposer une demande' : 'Submit a Request'}
                 </button>
-                <button type="button" onClick={() => onNavigatePublic('appointment')} className="hover:text-[#0F5146] transition-colors">
+                <button type="button" onClick={() => onNavigatePublic('appointment')} className="hover:text-[#854D0E] transition-colors cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8B]">
                   {fr ? 'Prendre rendez-vous' : 'Appointments'}
                 </button>
-                <button type="button" onClick={() => onNavigatePublic('guestbook')} className="hover:text-[#0F5146] transition-colors">
+                <button type="button" onClick={() => onNavigatePublic('guestbook')} className="hover:text-[#854D0E] transition-colors cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8B]">
                   {fr ? 'Livre d’or' : 'Guest Book'}
                 </button>
-                <button type="button" onClick={() => onNavigatePublic('emergency')} className="text-red-800 hover:text-red-900 transition-colors">
+                <button type="button" onClick={() => onNavigatePublic('emergency')} className="text-[#B91C1C] font-semibold hover:text-[#991B1B] transition-colors cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]">
                   {fr ? 'Assistance urgente' : 'Urgent Help'}
                 </button>
               </div>
@@ -338,7 +362,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Mobile Bottom Thumb Navigation */}
       {isPublic ? (
         <nav
-          className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E3DFD6] grid grid-cols-5 h-16 pb-safe"
+          className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FAFAF8]/95 backdrop-blur-md border-t border-[#E8E3D9] grid grid-cols-5 h-16 pb-safe"
           aria-label={fr ? 'Navigation mobile' : 'Mobile Navigation'}
         >
           {[
@@ -350,16 +374,24 @@ export const AppShell: React.FC<AppShellProps> = ({
           ].map((item) => {
             const Icon = item.icon;
             const active = publicRoute === item.id;
+            const isEmergency = item.id === 'emergency';
             return (
               <button
                 key={item.id}
                 type="button"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => onNavigatePublic(item.id as PublicRoute)}
-                className={`flex flex-col items-center justify-center min-h-[44px] text-[10px] font-medium ${
-                  active ? 'text-[#0F5146] font-semibold' : 'text-stone-500'
+                className={`flex flex-col items-center justify-center min-h-[44px] text-[10px] font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1E3A8B] ${
+                  active
+                    ? isEmergency
+                      ? 'text-[#B91C1C] font-semibold'
+                      : 'text-[#171717] font-semibold'
+                    : isEmergency
+                    ? 'text-[#B91C1C]'
+                    : 'text-[#4A4A4A]'
                 }`}
               >
-                <Icon className="w-5 h-5 mb-0.5" aria-hidden="true" />
+                <Icon className="w-5 h-5 mb-0.5" strokeWidth={1.5} aria-hidden="true" />
                 <span>{item.label}</span>
               </button>
             );

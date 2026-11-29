@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { PlatformProvider, usePlatform } from './context/PlatformContext';
 import { AppShell, getRoleNavItems } from './components/layout/AppShell';
 import { PublicHome, PublicRoute } from './components/public/PublicHome';
@@ -157,8 +158,10 @@ const AppRouter: React.FC = () => {
 
 export default function App() {
   return (
-    <PlatformProvider>
-      <AppRouter />
-    </PlatformProvider>
+    <MotionConfig reducedMotion="user">
+      <PlatformProvider>
+        <AppRouter />
+      </PlatformProvider>
+    </MotionConfig>
   );
 }
